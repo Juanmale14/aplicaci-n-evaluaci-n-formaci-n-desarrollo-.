@@ -23,6 +23,10 @@
             --primary-hover: #023E8A;
             --accent-soft: #E0F2FE;
             --accent-medium: #90E0EF;
+            --pastel-blue: #E6F4FA;
+            --pastel-mint: #E6F7F1;
+            --pastel-lavender: #EFEBFB;
+            --pastel-peach: #FFF2E6;
             --text-dark: #1E293B;
             --text-muted: #64748B;
             --border-color: #E2E8F0;
@@ -189,6 +193,28 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* TOOLBAR BAR IN USERS TAB */
+        .users-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            background: var(--bg-card);
+            padding: 0.85rem 1.15rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+        }
+
         /* METRICS & CARDS */
         .metrics-grid {
             display: grid;
@@ -310,27 +336,36 @@
         }
 
         .item-box {
-            background: #F8FAFC;
-            border-left: 4px solid var(--primary);
-            border-radius: var(--radius-sm);
-            padding: 1rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            background: var(--pastel-blue);
+            border: 1px solid #C8E6F5;
+            border-left: 5px solid var(--primary);
+            border-radius: 16px 16px 16px 4px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 2px 6px rgba(0, 119, 182, 0.05);
             transition: all 0.2s ease;
+            position: relative;
         }
 
         .item-box:hover {
-            background: var(--accent-soft);
+            transform: translateY(-1px);
+            background: #D9EFFA;
         }
 
         .item-box.propuesta {
-            border-left-color: #0284C7;
+            background: var(--pastel-mint);
+            border-color: #BDE7D7;
+            border-left-color: #0D9488;
+        }
+
+        .item-box.propuesta:hover {
+            background: #D5F2E7;
         }
 
         .item-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
             font-size: 0.8rem;
             color: var(--text-muted);
         }
@@ -338,14 +373,14 @@
         .item-time {
             display: flex;
             align-items: center;
-            gap: 0.3rem;
-            font-weight: 500;
+            gap: 0.35rem;
+            font-weight: 600;
         }
 
         .item-content {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--text-dark);
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         /* CHART CONTAINER */
@@ -446,6 +481,16 @@
             background: #DC2626;
         }
 
+        .btn-projection {
+            background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+        }
+
+        .btn-projection:hover {
+            background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+        }
+
         .admin-dashboard {
             display: none;
         }
@@ -481,6 +526,29 @@
             font-size: 0.88rem;
             color: var(--text-muted);
             line-height: 1.4;
+        }
+
+        .card-actions-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: stretch;
+        }
+
+        .card-actions-row .btn {
+            flex: 1;
+        }
+
+        .btn-copy {
+            width: auto;
+            padding: 0.75rem 1rem;
+            background: #E0F2FE;
+            color: #0369A1;
+            border: 1.5px solid #7DD3FC;
+        }
+
+        .btn-copy:hover {
+            background: #BAE6FD;
+            color: #075985;
         }
 
         /* APPS SCRIPT SETTINGS BOX */
@@ -615,6 +683,272 @@
             font-size: 0.85rem;
         }
 
+        /* ==================== MODO PROYECCIÓN FULLSCREEN ==================== */
+        .projection-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #F0F9FF 0%, #E0F2FE 55%, #F4F8FC 100%);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .projection-overlay.active {
+            display: flex;
+        }
+
+        .projection-topbar {
+            background: linear-gradient(135deg, #0077B6 0%, #0284C7 100%);
+            color: #FFFFFF;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 16px rgba(0, 119, 182, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .projection-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .projection-brand h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .projection-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .proj-pill {
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .proj-pill:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .proj-pill.active {
+            background: #FFFFFF;
+            color: #0077B6;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .projection-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .proj-btn-light {
+            background: #FFFFFF;
+            color: #0077B6;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+        }
+
+        .proj-btn-exit {
+            background: #EF4444;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+        }
+
+        .projection-stage {
+            flex: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .projection-slide {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .projection-slide.active {
+            display: flex;
+        }
+
+        .proj-rating-hero {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            align-items: center;
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 2.25rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #CBE6F6;
+        }
+
+        @media (max-width: 900px) {
+            .proj-rating-hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .proj-avg-box {
+            background: var(--pastel-blue);
+            border: 2px solid #BAE6FD;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .proj-avg-box .label {
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #0369A1;
+            font-weight: 700;
+        }
+
+        .proj-avg-box .value {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #0077B6;
+            line-height: 1.1;
+            margin: 0.75rem 0;
+        }
+
+        .proj-avg-box .sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .proj-chart-wrap {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        .proj-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .proj-section-heading h3 {
+            font-size: 2rem;
+            color: #023E8A;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .proj-page-indicator {
+            background: #FFFFFF;
+            color: #0077B6;
+            border: 2px solid #BAE6FD;
+            padding: 0.5rem 1.25rem;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .proj-bubbles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .proj-bubble {
+            background: var(--pastel-blue);
+            border: 2px solid #B6E1F7;
+            border-left: 10px solid #0077B6;
+            border-radius: 26px 26px 26px 6px;
+            padding: 1.75rem 2rem;
+            box-shadow: 0 8px 20px rgba(0, 119, 182, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .proj-bubble.propuesta {
+            background: var(--pastel-mint);
+            border-color: #B2E4D4;
+            border-left-color: #0D9488;
+        }
+
+        .proj-bubble-meta {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0369A1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .proj-bubble.propuesta .proj-bubble-meta {
+            color: #0F766E;
+        }
+
+        .proj-bubble-text {
+            font-size: 1.55rem;
+            line-height: 1.4;
+            color: #0F172A;
+            font-weight: 500;
+        }
+
+        .projection-footer {
+            background: #FFFFFF;
+            border-top: 1px solid #CBD5E1;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .proj-pager-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
         /* NOTIFICATION TOAST */
         .toast-notification {
             position: fixed;
@@ -629,7 +963,7 @@
             align-items: center;
             gap: 0.75rem;
             font-size: 0.9rem;
-            z-index: 1100;
+            z-index: 3000;
             transform: translateY(100px);
             opacity: 0;
             transition: all 0.3s ease;
@@ -690,6 +1024,12 @@
             .metrics-grid {
                 grid-template-columns: 1fr;
             }
+            .proj-bubbles-grid {
+                grid-template-columns: 1fr;
+            }
+            .proj-bubble-text {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -723,9 +1063,18 @@
         <!-- ==================== TAB 1: USUARIOS ==================== -->
         <div id="usuariosTab" class="tab-content active">
             
-            <!-- User Instructions Header Bar -->
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-                <button onclick="openModal('instructionsModal')" class="btn btn-outline" style="width: auto; padding: 0.5rem 1rem; font-size: 0.88rem;">
+            <!-- Users Toolbar: Force Sync, Projection Mode, Instructions -->
+            <div class="users-toolbar">
+                <div class="toolbar-group">
+                    <button id="forceSyncBtn" onclick="forceSyncDatabase()" class="btn" style="width: auto; padding: 0.58rem 1.15rem; font-size: 0.9rem;">
+                        <i id="syncIcon" class="fa-solid fa-rotate"></i> Sincronizar base de datos
+                    </button>
+                    <button onclick="openProjectionMode()" class="btn btn-projection" style="width: auto; padding: 0.58rem 1.2rem; font-size: 0.9rem;">
+                        <i class="fa-solid fa-display"></i> Modo proyección
+                    </button>
+                </div>
+
+                <button onclick="openModal('instructionsModal')" class="btn btn-outline" style="width: auto; padding: 0.52rem 1rem; font-size: 0.88rem;">
                     <i class="fa-solid fa-circle-info"></i> Instrucciones de uso
                 </button>
             </div>
@@ -850,15 +1199,20 @@
                 <!-- Action Cards -->
                 <div class="admin-actions-grid">
                     
-                    <!-- Botón 1: Formulario -->
+                    <!-- Botón 1: Formulario de Encuesta -->
                     <div class="admin-card">
                         <div>
-                            <h3><i class="fa-solid fa-square-poll-vertical"></i> Enlace al Formulario</h3>
+                            <h3><i class="fa-solid fa-square-poll-vertical"></i> Formulario de Encuesta</h3>
                             <p>Acceso directo al formulario que completan los usuarios en tiempo real durante la formación.</p>
                         </div>
-                        <a id="formLinkBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd2DF5SeV4I4-TkwIw-uKhCu8tgX7MvT5NMnzf58eiQO5WPBA/viewform?usp=publish-editor" target="_blank" class="btn btn-outline">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Formulario
-                        </a>
+                        <div class="card-actions-row">
+                            <a id="formLinkBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSd2DF5SeV4I4-TkwIw-uKhCu8tgX7MvT5NMnzf58eiQO5WPBA/viewform?usp=publish-editor" target="_blank" class="btn btn-outline">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir
+                            </a>
+                            <button type="button" onclick="copySurveyUrl()" class="btn btn-copy" title="Copiar dirección del formulario">
+                                <i class="fa-solid fa-copy"></i> Copiar enlace
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Botón 2: Base de Datos -->
@@ -898,7 +1252,7 @@
                     <div class="admin-card">
                         <div>
                             <h3><i class="fa-solid fa-file-pdf"></i> Exportar Informe PDF</h3>
-                            <p>Genera un informe oficial con portada independiente, estadísticas de valoración, gráfico, dudas y propuestas.</p>
+                            <p>Genera un informe oficial con portada ejecutiva, gráficos por apartados y bocadillos en tonos pasteles.</p>
                         </div>
                         <button onclick="exportToPDF()" class="btn" style="background-color: #0077B6;">
                             <i class="fa-solid fa-file-pdf"></i> Descargar Informe PDF
@@ -921,7 +1275,7 @@
                         <button onclick="saveGasUrl()" class="btn" style="width: auto;">
                             <i class="fa-solid fa-floppy-disk"></i> Guardar URL
                         </button>
-                        <button onclick="fetchSheetData()" class="btn btn-outline" style="width: auto;">
+                        <button onclick="forceSyncDatabase()" class="btn btn-outline" style="width: auto;">
                             <i class="fa-solid fa-rotate"></i> Sincronizar Ahora
                         </button>
                     </div>
@@ -931,7 +1285,7 @@
                             <i class="fa-solid fa-code"></i> Ver Código de Google Apps Script necesario
                         </summary>
                         <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">
-                            Pega este código en el editor de Apps Script de tu Google Sheet (Herramientas > Extensiones > Apps Script) y despliega como "Aplicación Web" con acceso para "Cualquier persona":
+                            Pega este código en el editor de Apps Script de tu Google Sheet (Herramientas &gt; Extensiones &gt; Apps Script) y despliega como "Aplicación Web" con acceso para "Cualquier persona":
                         </p>
                         <div class="code-block">
 <pre>function doGet() {
@@ -940,9 +1294,9 @@
   var headers = data[0];
   var result = [];
   
-  for (var i = 1; i < data.length; i++) {
+  for (var i = 1; i &lt; data.length; i++) {
     var obj = {};
-    for (var j = 0; j < headers.length; j++) {
+    for (var j = 0; j &lt; headers.length; j++) {
       obj[headers[j]] = data[i][j];
     }
     result.push(obj);
@@ -958,6 +1312,89 @@
             </div>
         </div>
     </main>
+
+    <!-- ==================== MODO PROYECCIÓN OVERLAY ==================== -->
+    <div id="projectionOverlay" class="projection-overlay" role="dialog" aria-modal="true" aria-label="Modo Proyección">
+        <div class="projection-topbar">
+            <div class="projection-brand">
+                <i class="fa-solid fa-display" style="font-size: 1.5rem;"></i>
+                <h2>Modo Proyección · Evaluación de la Formación</h2>
+            </div>
+
+            <div class="projection-nav">
+                <button class="proj-pill active" data-slide="rating" onclick="setProjectionSlide('rating')">
+                    <i class="fa-solid fa-chart-column"></i> 1. Valoración
+                </button>
+                <button class="proj-pill" data-slide="doubts" onclick="setProjectionSlide('doubts')">
+                    <i class="fa-solid fa-question-circle"></i> 2. Dudas
+                </button>
+                <button class="proj-pill" data-slide="proposals" onclick="setProjectionSlide('proposals')">
+                    <i class="fa-solid fa-lightbulb"></i> 3. Propuestas
+                </button>
+            </div>
+
+            <div class="projection-controls">
+                <button class="proj-btn-light" onclick="forceSyncDatabase()">
+                    <i class="fa-solid fa-rotate"></i> Actualizar
+                </button>
+                <button class="proj-btn-exit" onclick="closeProjectionMode()">
+                    <i class="fa-solid fa-xmark"></i> Salir
+                </button>
+            </div>
+        </div>
+
+        <div class="projection-stage">
+            <!-- Slide 1: Valoración del aprendizaje -->
+            <section id="projSlideRating" class="projection-slide active">
+                <div class="proj-section-heading">
+                    <h3><i class="fa-solid fa-star"></i> Valoración del Aprendizaje</h3>
+                    <span class="proj-page-indicator" id="projResponsesBadge">0 respuestas</span>
+                </div>
+                <div class="proj-rating-hero">
+                    <div class="proj-avg-box">
+                        <div class="label">Valoración Media</div>
+                        <div class="value" id="projAvgValue">0.0</div>
+                        <div class="sub">sobre 5 puntos</div>
+                    </div>
+                    <div class="proj-chart-wrap">
+                        <canvas id="projectionRatingsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Dudas de la sesión -->
+            <section id="projSlideDoubts" class="projection-slide">
+                <div class="proj-section-heading">
+                    <h3><i class="fa-solid fa-comments"></i> Dudas de la Sesión</h3>
+                    <span class="proj-page-indicator" id="projDoubtsPageInfo">Pantalla 1 de 1</span>
+                </div>
+                <div class="proj-bubbles-grid" id="projDoubtsGrid"></div>
+            </section>
+
+            <!-- Slide 3: Propuestas para próximas sesiones -->
+            <section id="projSlideProposals" class="projection-slide">
+                <div class="proj-section-heading">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Propuestas para Próximas Sesiones</h3>
+                    <span class="proj-page-indicator" id="projProposalsPageInfo">Pantalla 1 de 1</span>
+                </div>
+                <div class="proj-bubbles-grid" id="projProposalsGrid"></div>
+            </section>
+        </div>
+
+        <div class="projection-footer">
+            <div class="proj-pager-btns">
+                <button id="projPrevBtn" class="btn btn-outline" style="width: auto; padding: 0.55rem 1.25rem;" onclick="prevProjectionPage()">
+                    <i class="fa-solid fa-chevron-left"></i> Anterior
+                </button>
+                <button id="projNextBtn" class="btn" style="width: auto; padding: 0.55rem 1.25rem;" onclick="nextProjectionPage()">
+                    Siguiente <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <span style="color: var(--text-muted); font-size: 0.92rem;">
+                Usa las flechas del teclado (← / →) para navegar entre pantallas · ESC para salir
+            </span>
+        </div>
+    </div>
 
     <!-- ==================== MODALS ==================== -->
     <!-- Modal Instructions -->
@@ -977,19 +1414,13 @@
                 <div class="instruction-step">
                     <span class="step-num">2</span>
                     <div>
-                        <strong>Valoración del Aprendizaje:</strong> En la gráfica de barras puedes observar la distribución de calificaciones sobre la comprensión global de los contenidos expuestos.
+                        <strong>Sincronización y proyección:</strong> Usa <em>Sincronizar base de datos</em> para forzar una lectura inmediata y <em>Modo proyección</em> para mostrar la valoración, las dudas y las propuestas en pantalla completa.
                     </div>
                 </div>
                 <div class="instruction-step">
                     <span class="step-num">3</span>
                     <div>
-                        <strong>Dudas y Propuestas:</strong> Revisa el listado dinámico de dudas pendientes para resolverlas durante la formación, así como las sugerencias aportadas para próximas sesiones.
-                    </div>
-                </div>
-                <div class="instruction-step">
-                    <span class="step-num">4</span>
-                    <div>
-                        <strong>Sincronización:</strong> El indicador situado en la cabecera confirma si los datos están actualizados de forma continua desde la fuente principal.
+                        <strong>Dudas y Propuestas:</strong> Revisa los bocadillos de dudas pendientes y las sugerencias para próximas sesiones.
                     </div>
                 </div>
             </div>
@@ -1082,28 +1513,46 @@
         ];
 
         let evaluationData = [...initialSampleData];
+        let parsedSummary = {
+            total: 0,
+            avg: "0.0",
+            ratingCounts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            doubts: [],
+            proposals: []
+        };
+
         let ratingsChart = null;
+        let projectionRatingsChart = null;
         let gasEndpointUrl = GOOGLE_APPS_SCRIPT_URL;
+
+        // Projection state (multi-screen pagination)
+        const PROJECTION_SLIDES = ['rating', 'doubts', 'proposals'];
+        const BUBBLES_PER_SCREEN = 4;
+        let currentProjSlide = 'rating';
+        let projPages = { doubts: 0, proposals: 0 };
 
         // On window load
         window.onload = function() {
             initRatingsChart();
+            initProjectionRatingsChart();
             renderDashboard();
-            
+
             const savedUrl = localStorage.getItem('gas_eval_url');
             if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL !== "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
                 gasEndpointUrl = GOOGLE_APPS_SCRIPT_URL;
                 document.getElementById('gasUrlInput').value = GOOGLE_APPS_SCRIPT_URL;
-                fetchSheetData();
+                fetchSheetData(false);
             } else if (savedUrl) {
                 gasEndpointUrl = savedUrl;
                 document.getElementById('gasUrlInput').value = savedUrl;
-                fetchSheetData();
+                fetchSheetData(false);
             }
+
+            document.addEventListener('keydown', handleProjectionKeys);
         };
 
         /* ----------------------------------------------------
-           MODAL & TOAST HELPER FUNCTIONS
+           MODAL, CLIPBOARD & TOAST HELPERS
         ---------------------------------------------------- */
         function openModal(modalId) {
             document.getElementById(modalId).classList.add('active');
@@ -1120,6 +1569,25 @@
             setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
+        }
+
+        function copySurveyUrl() {
+            const linkEl = document.getElementById('formLinkBtn');
+            const url = linkEl ? linkEl.href : '';
+            if (!url) return;
+
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast("Enlace del formulario copiado al portapapeles.");
+            } catch (e) {
+                showToast("No se pudo copiar automáticamente el enlace.");
+            }
+            document.body.removeChild(tempInput);
         }
 
         function confirmClearData() {
@@ -1152,29 +1620,18 @@
         /* ----------------------------------------------------
            DATA PROCESSING & RENDER
         ---------------------------------------------------- */
-        function renderDashboard() {
-            const total = evaluationData.length;
-            document.getElementById('totalResponses').innerText = total;
-
-            if (total === 0) {
-                document.getElementById('averageRating').innerText = "0.0 / 5";
-                document.getElementById('totalDoubts').innerText = "0";
-                document.getElementById('totalProposals').innerText = "0";
-                if (ratingsChart) {
-                    ratingsChart.data.datasets[0].data = [0, 0, 0, 0, 0];
-                    ratingsChart.update();
-                }
-                renderEmptyLists();
-                return;
-            }
-
+        function computeSummary(data) {
+            const safeData = Array.isArray(data) ? data : [];
             let sumRating = 0;
-            let ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-            
-            let doubts = [];
-            let proposals = [];
+            let ratedCount = 0;
+            let participantResponses = 0;
+            const ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            const doubts = [];
+            const proposals = [];
 
-            evaluationData.forEach((item, index) => {
+            safeData.forEach((item) => {
+                if (!item || typeof item !== 'object') return;
+
                 const getValueByHeader = (searchTerms) => {
                     for (let key in item) {
                         const cleanKey = key.toString().trim().toUpperCase();
@@ -1185,42 +1642,75 @@
                     return null;
                 };
 
-                let rawRating = getValueByHeader(["VALORACI", "APRENDIZAJE"]) || item["VALORACIÓN DE TU APRENDIZAJE"] || 0;
+                let rawRating = getValueByHeader(["VALORACI", "APRENDIZAJE"]) || item["VALORACIÓN DE TU APRENDIZAJE"];
                 let val = 0;
                 if (typeof rawRating === 'number') {
                     val = rawRating;
                 } else if (typeof rawRating === 'string') {
-                    let match = rawRating.match(/\d/);
-                    if (match) val = parseInt(match[0]);
+                    const match = rawRating.match(/\b([1-5])\b/) || rawRating.match(/\d/);
+                    if (match) val = parseInt(match[1] || match[0], 10);
                 }
 
-                if (val >= 1 && val <= 5) {
+                const hasValidRating = val >= 1 && val <= 5;
+                if (hasValidRating) {
                     ratingCounts[val]++;
                     sumRating += val;
+                    ratedCount++;
                 }
 
-                let dudaText = getValueByHeader(["DUDA"]) || item["DUDAS"];
-                if (dudaText && dudaText.toString().trim() !== "" && 
-                    dudaText.toString().trim().toLowerCase() !== "ninguna" && 
-                    dudaText.toString().trim().toLowerCase() !== "no") {
+                const dudaText = getValueByHeader(["DUDA"]) || item["DUDAS"];
+                const cleanDuda = dudaText ? dudaText.toString().trim() : "";
+                const hasDuda = cleanDuda !== "" &&
+                    cleanDuda.toLowerCase() !== "ninguna" &&
+                    cleanDuda.toLowerCase() !== "no";
+                if (hasDuda) {
                     doubts.push({
                         id: doubts.length + 1,
-                        text: dudaText.toString().trim()
+                        text: cleanDuda
                     });
                 }
 
-                let propText = getValueByHeader(["PROPUESTA"]) || item["PROPUESTAS PARA LAS PRÓXIMAS SESIONES"];
-                if (propText && propText.toString().trim() !== "" && 
-                    propText.toString().trim().toLowerCase() !== "ninguna" && 
-                    propText.toString().trim().toLowerCase() !== "no") {
+                const propText = getValueByHeader(["PROPUESTA"]) || item["PROPUESTAS PARA LAS PRÓXIMAS SESIONES"];
+                const cleanProp = propText ? propText.toString().trim() : "";
+                const hasProp = cleanProp !== "" &&
+                    cleanProp.toLowerCase() !== "ninguna" &&
+                    cleanProp.toString().trim().toLowerCase() !== "no";
+                if (hasProp) {
                     proposals.push({
                         id: proposals.length + 1,
-                        text: propText.toString().trim()
+                        text: cleanProp
                     });
+                }
+
+                const hasAnyContent = Object.values(item).some(v => v !== null && v !== undefined && String(v).trim() !== "");
+                if (hasValidRating || hasDuda || hasProp || hasAnyContent) {
+                    participantResponses++;
                 }
             });
 
-            const avg = sumRating > 0 ? (sumRating / total).toFixed(1) : "0.0";
+            const total = participantResponses;
+            const avg = ratedCount > 0 ? (sumRating / ratedCount).toFixed(1) : "0.0";
+            return { total, avg, ratedCount, ratingCounts, doubts, proposals };
+        }
+
+        function renderDashboard() {
+            parsedSummary = computeSummary(evaluationData);
+            const { total, avg, ratingCounts, doubts, proposals } = parsedSummary;
+
+            document.getElementById('totalResponses').innerText = total;
+
+            if (total === 0) {
+                document.getElementById('averageRating').innerText = "0.0 / 5";
+                document.getElementById('totalDoubts').innerText = "0";
+                document.getElementById('totalProposals').innerText = "0";
+                document.getElementById('doubtsBadge').innerText = "0 dudas";
+                document.getElementById('proposalsBadge').innerText = "0 propuestas";
+                updateChartsData([0, 0, 0, 0, 0]);
+                renderEmptyLists();
+                renderProjectionStage();
+                return;
+            }
+
             document.getElementById('averageRating').innerText = `${avg} / 5`;
             document.getElementById('totalDoubts').innerText = doubts.length;
             document.getElementById('totalProposals').innerText = proposals.length;
@@ -1228,16 +1718,13 @@
             document.getElementById('doubtsBadge').innerText = `${doubts.length} dudas`;
             document.getElementById('proposalsBadge').innerText = `${proposals.length} propuestas`;
 
-            if (ratingsChart) {
-                ratingsChart.data.datasets[0].data = [
-                    ratingCounts[1],
-                    ratingCounts[2],
-                    ratingCounts[3],
-                    ratingCounts[4],
-                    ratingCounts[5]
-                ];
-                ratingsChart.update();
-            }
+            updateChartsData([
+                ratingCounts[1],
+                ratingCounts[2],
+                ratingCounts[3],
+                ratingCounts[4],
+                ratingCounts[5]
+            ]);
 
             const doubtsListEl = document.getElementById('doubtsList');
             if (doubts.length === 0) {
@@ -1274,6 +1761,19 @@
                     </div>
                 `).join('');
             }
+
+            renderProjectionStage();
+        }
+
+        function updateChartsData(values) {
+            if (ratingsChart) {
+                ratingsChart.data.datasets[0].data = values;
+                ratingsChart.update();
+            }
+            if (projectionRatingsChart) {
+                projectionRatingsChart.data.datasets[0].data = values;
+                projectionRatingsChart.update();
+            }
         }
 
         function renderEmptyLists() {
@@ -1296,10 +1796,8 @@
         /* ----------------------------------------------------
            CHART INITIALIZATION (Chart.js)
         ---------------------------------------------------- */
-        function initRatingsChart() {
-            const ctx = document.getElementById('ratingsChart').getContext('2d');
-            
-            ratingsChart = new Chart(ctx, {
+        function createChartConfig(isProjection) {
+            return {
                 type: 'bar',
                 data: {
                     labels: ['1 (Muy Bajo)', '2 (Bajo)', '3 (Medio)', '4 (Alto)', '5 (Excelente)'],
@@ -1307,21 +1805,21 @@
                         label: 'Número de Respuestas',
                         data: [0, 0, 0, 0, 0],
                         backgroundColor: [
-                            'rgba(239, 68, 68, 0.75)',
-                            'rgba(245, 158, 11, 0.75)',
-                            'rgba(234, 179, 8, 0.75)',
-                            'rgba(14, 165, 233, 0.75)',
-                            'rgba(0, 119, 182, 0.85)'
+                            'rgba(248, 113, 113, 0.82)',
+                            'rgba(251, 191, 36, 0.82)',
+                            'rgba(125, 211, 252, 0.88)',
+                            'rgba(56, 189, 248, 0.88)',
+                            'rgba(0, 119, 182, 0.92)'
                         ],
                         borderColor: [
                             '#EF4444',
                             '#F59E0B',
-                            '#EAB308',
-                            '#0EA5E9',
+                            '#0284C7',
+                            '#0369A1',
                             '#0077B6'
                         ],
                         borderWidth: 1.5,
-                        borderRadius: 6
+                        borderRadius: 8
                     }]
                 },
                 options: {
@@ -1340,16 +1838,169 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { stepSize: 1, font: { family: 'Segoe UI' } },
+                            ticks: {
+                                stepSize: 1,
+                                font: { family: 'Segoe UI', size: isProjection ? 16 : 12 }
+                            },
                             grid: { color: '#E2E8F0' }
                         },
                         x: {
                             grid: { display: false },
-                            ticks: { font: { family: 'Segoe UI', weight: '600' } }
+                            ticks: {
+                                font: { family: 'Segoe UI', weight: '600', size: isProjection ? 15 : 12 }
+                            }
                         }
                     }
                 }
+            };
+        }
+
+        function initRatingsChart() {
+            const ctx = document.getElementById('ratingsChart').getContext('2d');
+            ratingsChart = new Chart(ctx, createChartConfig(false));
+        }
+
+        function initProjectionRatingsChart() {
+            const ctx = document.getElementById('projectionRatingsChart').getContext('2d');
+            projectionRatingsChart = new Chart(ctx, createChartConfig(true));
+        }
+
+        /* ----------------------------------------------------
+           MODO PROYECCIÓN (MULTIPANTALLA + BOCADILLOS)
+        ---------------------------------------------------- */
+        function openProjectionMode() {
+            const overlay = document.getElementById('projectionOverlay');
+            overlay.classList.add('active');
+            currentProjSlide = 'rating';
+            projPages = { doubts: 0, proposals: 0 };
+            setProjectionSlide('rating');
+
+            if (overlay.requestFullscreen) {
+                overlay.requestFullscreen().catch(() => {});
+            }
+
+            setTimeout(() => {
+                if (projectionRatingsChart) projectionRatingsChart.resize();
+            }, 120);
+        }
+
+        function closeProjectionMode() {
+            const overlay = document.getElementById('projectionOverlay');
+            overlay.classList.remove('active');
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function setProjectionSlide(slideName) {
+            currentProjSlide = slideName;
+
+            document.querySelectorAll('.proj-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.slide === slideName);
             });
+
+            document.getElementById('projSlideRating').classList.toggle('active', slideName === 'rating');
+            document.getElementById('projSlideDoubts').classList.toggle('active', slideName === 'doubts');
+            document.getElementById('projSlideProposals').classList.toggle('active', slideName === 'proposals');
+
+            renderProjectionStage();
+            if (slideName === 'rating' && projectionRatingsChart) {
+                setTimeout(() => projectionRatingsChart.resize(), 80);
+            }
+        }
+
+        function renderProjectionStage() {
+            const { total, avg, doubts, proposals } = parsedSummary;
+
+            document.getElementById('projAvgValue').innerText = avg;
+            document.getElementById('projResponsesBadge').innerText = `${total} respuestas`;
+
+            renderProjectionBubbles('doubts', doubts, 'projDoubtsGrid', 'projDoubtsPageInfo', false);
+            renderProjectionBubbles('proposals', proposals, 'projProposalsGrid', 'projProposalsPageInfo', true);
+            updateProjectionPagerButtons();
+        }
+
+        function renderProjectionBubbles(type, items, gridId, badgeId, isProposal) {
+            const gridEl = document.getElementById(gridId);
+            const badgeEl = document.getElementById(badgeId);
+
+            if (!items || items.length === 0) {
+                badgeEl.innerText = 'Pantalla 1 de 1';
+                gridEl.innerHTML = `
+                    <div class="proj-bubble ${isProposal ? 'propuesta' : ''}">
+                        <div class="proj-bubble-text">No hay registros en este apartado.</div>
+                    </div>`;
+                return;
+            }
+
+            const totalPages = Math.ceil(items.length / BUBBLES_PER_SCREEN);
+            if (projPages[type] >= totalPages) projPages[type] = totalPages - 1;
+            if (projPages[type] < 0) projPages[type] = 0;
+
+            const start = projPages[type] * BUBBLES_PER_SCREEN;
+            const slice = items.slice(start, start + BUBBLES_PER_SCREEN);
+
+            badgeEl.innerText = `Pantalla ${projPages[type] + 1} de ${totalPages} (${items.length} total)`;
+
+            gridEl.innerHTML = slice.map(item => `
+                <article class="proj-bubble ${isProposal ? 'propuesta' : ''}">
+                    <div class="proj-bubble-meta">
+                        <i class="fa-solid ${isProposal ? 'fa-lightbulb' : 'fa-comment-dots'}"></i>
+                        ${isProposal ? 'Propuesta' : 'Duda'} #${item.id}
+                    </div>
+                    <div class="proj-bubble-text">${escapeHTML(item.text)}</div>
+                </article>
+            `).join('');
+        }
+
+        function nextProjectionPage() {
+            if (currentProjSlide === 'rating') {
+                setProjectionSlide('doubts');
+                return;
+            }
+            const items = currentProjSlide === 'doubts' ? parsedSummary.doubts : parsedSummary.proposals;
+            const totalPages = Math.max(1, Math.ceil(items.length / BUBBLES_PER_SCREEN));
+            if (projPages[currentProjSlide] < totalPages - 1) {
+                projPages[currentProjSlide]++;
+                renderProjectionStage();
+            } else if (currentProjSlide === 'doubts') {
+                setProjectionSlide('proposals');
+            }
+        }
+
+        function prevProjectionPage() {
+            if (currentProjSlide === 'rating') return;
+            if (projPages[currentProjSlide] > 0) {
+                projPages[currentProjSlide]--;
+                renderProjectionStage();
+            } else if (currentProjSlide === 'proposals') {
+                setProjectionSlide('doubts');
+            } else if (currentProjSlide === 'doubts') {
+                setProjectionSlide('rating');
+            }
+        }
+
+        function updateProjectionPagerButtons() {
+            const prevBtn = document.getElementById('projPrevBtn');
+            const nextBtn = document.getElementById('projNextBtn');
+            if (!prevBtn || !nextBtn) return;
+
+            prevBtn.disabled = currentProjSlide === 'rating';
+
+            if (currentProjSlide === 'proposals') {
+                const totalPages = Math.max(1, Math.ceil(parsedSummary.proposals.length / BUBBLES_PER_SCREEN));
+                nextBtn.disabled = projPages.proposals >= totalPages - 1;
+            } else {
+                nextBtn.disabled = false;
+            }
+        }
+
+        function handleProjectionKeys(e) {
+            const overlay = document.getElementById('projectionOverlay');
+            if (!overlay || !overlay.classList.contains('active')) return;
+            if (e.key === 'Escape') closeProjectionMode();
+            if (e.key === 'ArrowRight') nextProjectionPage();
+            if (e.key === 'ArrowLeft') prevProjectionPage();
         }
 
         /* ----------------------------------------------------
@@ -1361,32 +2012,49 @@
                 gasEndpointUrl = url;
                 localStorage.setItem('gas_eval_url', url);
                 showToast("URL guardada. Sincronizando datos...");
-                fetchSheetData();
+                fetchSheetData(true);
             } else {
                 showToast("Por favor, introduce una URL válida de Apps Script.");
             }
         }
 
-        function fetchSheetData() {
-            if (!gasEndpointUrl) return;
+        function forceSyncDatabase() {
+            const icon = document.getElementById('syncIcon');
+            if (icon) icon.classList.add('fa-spin');
+            fetchSheetData(true).finally(() => {
+                if (icon) icon.classList.remove('fa-spin');
+            });
+        }
+
+        function fetchSheetData(notifyUser = false) {
+            if (!gasEndpointUrl) {
+                if (notifyUser) showToast("No hay URL de base de datos configurada.");
+                return Promise.resolve();
+            }
 
             const statusEl = document.getElementById('syncStatus');
             statusEl.innerText = "Sincronizando datos...";
 
-            fetch(gasEndpointUrl)
+            const bustUrl = gasEndpointUrl + (gasEndpointUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+
+            return fetch(bustUrl, { cache: 'no-store' })
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data) && data.length > 0) {
                         evaluationData = data;
                         renderDashboard();
-                        statusEl.innerText = "Sincronizado (" + new Date().toLocaleTimeString() + ")";
+                        const hora = new Date().toLocaleTimeString();
+                        statusEl.innerText = "Sincronizado (" + hora + ")";
+                        if (notifyUser) showToast("Base de datos actualizada (" + hora + ").");
                     } else {
                         statusEl.innerText = "Sin datos registrados";
+                        if (notifyUser) showToast("Conexión correcta, sin registros nuevos.");
                     }
                 })
                 .catch(error => {
                     console.error("Error al conectar con Google Sheets:", error);
                     statusEl.innerText = "Sincronización activa (Local / Cache)";
+                    if (notifyUser) showToast("No se pudo actualizar en red; se muestran los datos en caché.");
                 });
         }
 
@@ -1414,7 +2082,7 @@
         }
 
         /* ----------------------------------------------------
-           EXPORT FUNCTIONS (EXCEL & ADVANCED PDF)
+           EXPORT FUNCTIONS (EXCEL & IMPROVED PASTEL PDF)
         ---------------------------------------------------- */
         function exportToExcel() {
             if (evaluationData.length === 0) {
@@ -1431,6 +2099,38 @@
             showToast("Archivo Excel generado y descargado.");
         }
 
+        function drawPastelBubble(pdf, text, indexLabel, x, y, width, bgRGB, accentRGB) {
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10.5);
+            const lines = pdf.splitTextToSize(text, width - 18);
+            const lineHeight = 5.2;
+            const headerHeight = 6;
+            const boxHeight = Math.max(18, headerHeight + lines.length * lineHeight + 7);
+
+            // Soft pastel bubble with accent left bar
+            pdf.setFillColor(bgRGB[0], bgRGB[1], bgRGB[2]);
+            pdf.setDrawColor(accentRGB[0], accentRGB[1], accentRGB[2]);
+            pdf.setLineWidth(0.35);
+            pdf.roundedRect(x, y, width, boxHeight, 4, 4, 'FD');
+
+            pdf.setFillColor(accentRGB[0], accentRGB[1], accentRGB[2]);
+            pdf.roundedRect(x, y, 3.2, boxHeight, 1.5, 1.5, 'F');
+
+            // Bubble label
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(9);
+            pdf.setTextColor(accentRGB[0], accentRGB[1], accentRGB[2]);
+            pdf.text(indexLabel, x + 8, y + 6.5);
+
+            // Bubble body
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10.5);
+            pdf.setTextColor(30, 41, 59);
+            pdf.text(lines, x + 8, y + 13.5);
+
+            return boxHeight;
+        }
+
         async function exportToPDF() {
             if (!evaluationData || evaluationData.length === 0) {
                 showToast("No existen datos para exportar.");
@@ -1444,198 +2144,221 @@
                 format: "a4"
             });
 
-            const total = parseInt(document.getElementById('totalResponses').innerText) || 0;
-            const media = document.getElementById('averageRating').innerText;
-            const dudas = [...document.querySelectorAll('#doubtsList .item-content')]
-                .map(e => e.innerText);
-
-            const propuestas = [...document.querySelectorAll('#proposalsList .item-content')]
-                .map(e => e.innerText);
+            const summary = computeSummary(evaluationData);
+            const { total, avg, ratingCounts, doubts, proposals } = summary;
+            const pageW = 210;
+            const pageH = 297;
 
             /* ======================================
-               PORTADA
+               PORTADA EJECUTIVA (TONOS PASTELES)
             ====================================== */
+            pdf.setFillColor(224, 242, 254); // Pastel sky
+            pdf.rect(0, 0, pageW, pageH, 'F');
+
             pdf.setFillColor(0, 119, 182);
-            pdf.rect(0, 0, 210, 40, 'F');
+            pdf.rect(0, 0, pageW, 56, 'F');
+
+            pdf.setFillColor(186, 230, 253);
+            pdf.roundedRect(18, 72, pageW - 36, 128, 8, 8, 'F');
+
+            pdf.setFillColor(255, 255, 255);
+            pdf.roundedRect(23, 77, pageW - 46, 118, 6, 6, 'F');
 
             pdf.setTextColor(255, 255, 255);
             pdf.setFont("helvetica", "bold");
-            pdf.setFontSize(26);
-
-            pdf.text(
-                "EVALUACIÓN DE LA FORMACIÓN",
-                105,
-                70,
-                { align: "center" }
-            );
-
-            pdf.setFontSize(14);
-            pdf.text(
-                "Informe Ejecutivo de Seguimiento",
-                105,
-                82,
-                { align: "center" }
-            );
-
-            pdf.setTextColor(60);
             pdf.setFontSize(11);
+            pdf.text("INFORME OFICIAL DE SEGUIMIENTO", pageW / 2, 25, { align: "center" });
+            pdf.setFontSize(18);
+            pdf.text("EVALUACIÓN DE LA FORMACIÓN", pageW / 2, 39, { align: "center" });
 
-            pdf.text(
-                "Documento generado automáticamente",
-                105,
-                120,
-                { align: "center" }
-            );
+            pdf.setTextColor(2, 62, 138);
+            pdf.setFontSize(22);
+            pdf.text("Memoria de Resultados", pageW / 2, 102, { align: "center" });
+            pdf.text("y Participación", pageW / 2, 113, { align: "center" });
 
-            pdf.text(
-                new Date().toLocaleString("es-ES"),
-                105,
-                128,
-                { align: "center" }
-            );
+            pdf.setDrawColor(125, 211, 252);
+            pdf.setLineWidth(0.8);
+            pdf.line(50, 124, pageW - 50, 124);
 
-            pdf.setDrawColor(0, 119, 182);
-            pdf.line(35, 145, 175, 145);
+            // KPI pastel pills on cover
+            const kpis = [
+                { label: "PARTICIPANTES", value: String(total), bg: [230, 244, 250] },
+                { label: "VALORACIÓN MEDIA", value: `${avg} / 5`, bg: [230, 247, 241] },
+                { label: "DUDAS / PROPUESTAS", value: `${doubts.length} / ${proposals.length}`, bg: [239, 235, 251] }
+            ];
 
-            pdf.setFontSize(12);
+            let kx = 31;
+            kpis.forEach(k => {
+                pdf.setFillColor(k.bg[0], k.bg[1], k.bg[2]);
+                pdf.roundedRect(kx, 135, 46, 42, 4, 4, 'F');
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(7.5);
+                pdf.setTextColor(71, 85, 105);
+                pdf.text(k.label, kx + 23, 146, { align: "center" });
+                pdf.setFontSize(14);
+                pdf.setTextColor(0, 119, 182);
+                pdf.text(k.value, kx + 23, 163, { align: "center" });
+                kx += 51;
+            });
 
-            pdf.text(
-                "El loco de la mochila",
-                105,
-                160,
-                { align: "center" }
-            );
+            pdf.setTextColor(71, 85, 105);
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10.5);
+            pdf.text("Generado el " + new Date().toLocaleString("es-ES"), pageW / 2, 225, { align: "center" });
+            pdf.setFont("helvetica", "bold");
+            pdf.setTextColor(0, 119, 182);
+            pdf.text("El loco de la mochila · 2026", pageW / 2, 238, { align: "center" });
 
             /* ======================================
-               PÁGINA 2: RESUMEN Y GRÁFICO
+               APARTADO 1: VALORACIÓN DEL APRENDIZAJE
             ====================================== */
             pdf.addPage();
-
+            pdf.setFillColor(224, 242, 254);
+            pdf.rect(0, 0, pageW, 24, 'F');
             pdf.setTextColor(0, 119, 182);
-            pdf.setFontSize(18);
             pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(15);
+            pdf.text("1. Valoración del Aprendizaje", 15, 15.5);
 
-            pdf.text("Resumen Ejecutivo", 15, 20);
+            // Summary pastel cards
+            pdf.setFillColor(230, 244, 250);
+            pdf.roundedRect(15, 32, 86, 26, 4, 4, 'F');
+            pdf.setFillColor(230, 247, 241);
+            pdf.roundedRect(109, 32, 86, 26, 4, 4, 'F');
 
-            pdf.setFontSize(12);
-            pdf.setTextColor(30);
+            pdf.setFontSize(9);
+            pdf.setTextColor(71, 85, 105);
+            pdf.text("RESPUESTAS TOTALES", 22, 42);
+            pdf.text("VALORACIÓN MEDIA", 116, 42);
 
-            pdf.text(`Participantes: ${total}`, 15, 35);
-            pdf.text(`Valoración media: ${media}`, 15, 45);
+            pdf.setFontSize(16);
+            pdf.setTextColor(0, 119, 182);
+            pdf.text(String(total), 22, 53);
+            pdf.setTextColor(13, 148, 136);
+            pdf.text(`${avg} / 5`, 116, 53);
 
-            /* ======================================
-               GRÁFICO
-            ====================================== */
+            // Chart image
             try {
                 const chartCanvas = document.getElementById('ratingsChart');
                 if (chartCanvas) {
                     const chartImage = chartCanvas.toDataURL('image/png', 1.0);
-
-                    pdf.addImage(
-                        chartImage,
-                        'PNG',
-                        15,
-                        55,
-                        170,
-                        70
-                    );
+                    pdf.setFillColor(248, 250, 252);
+                    pdf.roundedRect(15, 66, 180, 92, 4, 4, 'F');
+                    pdf.addImage(chartImage, 'PNG', 20, 70, 170, 82);
                 }
             } catch (e) {
                 console.log("Error gráfico:", e);
             }
 
-            /* ======================================
-               DUDAS
-            ====================================== */
-            let y = 140;
-
-            pdf.setTextColor(0, 119, 182);
-            pdf.setFontSize(16);
+            // Breakdown table in pastel rows
+            let ty = 172;
             pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(12);
+            pdf.setTextColor(2, 62, 138);
+            pdf.text("Desglose por nivel de calificación", 15, ty);
+            ty += 7;
 
-            pdf.text("Dudas registradas", 15, y);
-
-            y += 10;
-
-            pdf.setTextColor(40);
-            pdf.setFontSize(10);
-            pdf.setFont("helvetica", "normal");
-
-            dudas.forEach((d, index) => {
-                const lines = pdf.splitTextToSize(`${index + 1}. ${d}`, 175);
-
-                if (y + lines.length * 5 > 270) {
-                    pdf.addPage();
-                    y = 20;
-                }
-
-                pdf.text(lines, 15, y);
-
-                y += lines.length * 5 + 3;
-            });
-
-            /* ======================================
-               PROPUESTAS
-            ====================================== */
-            pdf.addPage();
-
-            y = 20;
-            pdf.setTextColor(0, 119, 182);
-            pdf.setFontSize(16);
-            pdf.setFont("helvetica", "bold");
-
-            pdf.text(
-                "Propuestas para próximas sesiones",
-                15,
-                y
-            );
-
-            y += 10;
-
-            pdf.setTextColor(40);
-            pdf.setFontSize(10);
-            pdf.setFont("helvetica", "normal");
-
-            propuestas.forEach((p, index) => {
-                const lines = pdf.splitTextToSize(
-                    `${index + 1}. ${p}`,
-                    175
-                );
-
-                if (y + lines.length * 5 > 270) {
-                    pdf.addPage();
-                    y = 20;
-                }
-
-                pdf.text(lines, 15, y);
-
-                y += lines.length * 5 + 3;
-            });
-
-            /* ======================================
-               NUMERACIÓN Y GUARDADO
-            ====================================== */
-            const pages = pdf.getNumberOfPages();
-
-            for (let i = 1; i <= pages; i++) {
-                pdf.setPage(i);
-
-                pdf.setFontSize(9);
-                pdf.setTextColor(120);
-
-                pdf.text(
-                    `Página ${i} de ${pages}`,
-                    105,
-                    290,
-                    { align: "center" }
-                );
+            const labelsMap = [
+                "1 - Muy Bajo",
+                "2 - Bajo",
+                "3 - Medio",
+                "4 - Alto",
+                "5 - Excelente"
+            ];
+            for (let i = 1; i <= 5; i++) {
+                const count = ratingCounts[i] || 0;
+                const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
+                pdf.setFillColor(i % 2 === 0 ? 240 : 230, i % 2 === 0 ? 249 : 244, i % 2 === 0 ? 255 : 250);
+                pdf.roundedRect(15, ty, 180, 11, 2, 2, 'F');
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(10);
+                pdf.setTextColor(30, 41, 59);
+                pdf.text(labelsMap[i - 1], 20, ty + 7.2);
+                pdf.setFont("helvetica", "bold");
+                pdf.text(`${count} votos (${pct}%)`, 188, ty + 7.2, { align: "right" });
+                ty += 13.5;
             }
 
-            pdf.save(
-                `Informe_Evaluacion_${new Date().toISOString().slice(0, 10)}.pdf`
-            );
+            /* ======================================
+               APARTADO 2: DUDAS DE LA SESIÓN (BOCADILLOS)
+            ====================================== */
+            pdf.addPage();
+            pdf.setFillColor(224, 242, 254);
+            pdf.rect(0, 0, pageW, 24, 'F');
+            pdf.setTextColor(0, 119, 182);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(15);
+            pdf.text("2. Dudas de la Sesión", 15, 15.5);
 
-            showToast("Informe PDF generado correctamente");
+            let y = 34;
+            if (doubts.length === 0) {
+                y += drawPastelBubble(pdf, "No se registraron dudas durante la sesión.", "Aviso", 15, y, 180, [230, 244, 250], [2, 132, 199]);
+            } else {
+                doubts.forEach((d, idx) => {
+                    const estLines = pdf.splitTextToSize(d.text, 162);
+                    const estHeight = Math.max(18, 6 + estLines.length * 5.2 + 7);
+                    if (y + estHeight > 272) {
+                        pdf.addPage();
+                        pdf.setFillColor(224, 242, 254);
+                        pdf.rect(0, 0, pageW, 18, 'F');
+                        pdf.setTextColor(0, 119, 182);
+                        pdf.setFont("helvetica", "bold");
+                        pdf.setFontSize(12);
+                        pdf.text("2. Dudas de la Sesión (continuación)", 15, 12);
+                        y = 28;
+                    }
+                    const h = drawPastelBubble(pdf, d.text, `Duda #${idx + 1}`, 15, y, 180, [230, 244, 250], [2, 132, 199]);
+                    y += h + 6;
+                });
+            }
+
+            /* ======================================
+               APARTADO 3: PROPUESTAS PARA PRÓXIMAS SESIONES
+            ====================================== */
+            pdf.addPage();
+            pdf.setFillColor(230, 247, 241);
+            pdf.rect(0, 0, pageW, 24, 'F');
+            pdf.setTextColor(15, 118, 110);
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(15);
+            pdf.text("3. Propuestas para Próximas Sesiones", 15, 15.5);
+
+            y = 34;
+            if (proposals.length === 0) {
+                drawPastelBubble(pdf, "No se registraron propuestas para próximas sesiones.", "Aviso", 15, y, 180, [230, 247, 241], [13, 148, 136]);
+            } else {
+                proposals.forEach((p, idx) => {
+                    const estLines = pdf.splitTextToSize(p.text, 162);
+                    const estHeight = Math.max(18, 6 + estLines.length * 5.2 + 7);
+                    if (y + estHeight > 272) {
+                        pdf.addPage();
+                        pdf.setFillColor(230, 247, 241);
+                        pdf.rect(0, 0, pageW, 18, 'F');
+                        pdf.setTextColor(15, 118, 110);
+                        pdf.setFont("helvetica", "bold");
+                        pdf.setFontSize(12);
+                        pdf.text("3. Propuestas para Próximas Sesiones (continuación)", 15, 12);
+                        y = 28;
+                    }
+                    const h = drawPastelBubble(pdf, p.text, `Propuesta #${idx + 1}`, 15, y, 180, [230, 247, 241], [13, 148, 136]);
+                    y += h + 6;
+                });
+            }
+
+            /* ======================================
+               NUMERACIÓN DE PÁGINAS (DESDE PÁG. 2)
+            ====================================== */
+            const pages = pdf.getNumberOfPages();
+            for (let i = 2; i <= pages; i++) {
+                pdf.setPage(i);
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(9);
+                pdf.setTextColor(100, 116, 139);
+                pdf.text(`Página ${i - 1} de ${pages - 1}`, pageW / 2, 289, { align: "center" });
+            }
+
+            pdf.save(`Informe_Evaluacion_${new Date().toISOString().slice(0, 10)}.pdf`);
+            showToast("Informe PDF generado correctamente.");
         }
     </script>
 </body>
